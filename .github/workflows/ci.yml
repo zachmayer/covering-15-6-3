@@ -28,7 +28,7 @@ jobs:
           min-severity: medium
           advanced-security: false
           annotations: true
-      - uses: astral-sh/setup-uv@v10.4.0
+      - uses: astral-sh/setup-uv@v10.4.2
       - name: 31 is enough
         run: python3 check_cover.py
       # The README's audit of the recorded run. It fails on any change to
