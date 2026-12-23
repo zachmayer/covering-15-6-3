@@ -133,9 +133,9 @@ static bool solve(u32 A, int R, int n, const u32 *W) {
 // ---- links and their labellings ----
 static Col decode(const std::string &s) {   // graph6, blocks first, then points
     Col c{};
-    int N = V - 1, bit = 0;
-    if (s[0] - 63 != r + N) { puts("wrong size"); exit(1); }
-    for (int j = 1; j < r + N; j++) for (int i = 0; i < j; i++, bit++)
+    int n = r + V - 1, bit = 0;
+    if ((int)s.size() != 1 + (n * (n - 1) / 2 + 5) / 6 || s[0] - 63 != n) { puts("not a link: wrong length"); exit(1); }
+    for (int j = 1; j < n; j++) for (int i = 0; i < j; i++, bit++)
         if ((s[1 + bit / 6] - 63) >> (5 - bit % 6) & 1) {
             if (i >= r || j < r) { puts("not bipartite"); exit(1); }
             c[j - r] |= 1 << i;
@@ -211,6 +211,7 @@ int main(int argc, char **argv) {
     std::vector<Col> links;
     std::ifstream in(argv[1]);
     for (std::string line; std::getline(in, line);) links.push_back(decode(line));
+    if (links.empty()) { printf("no links in %s\n", argv[1]); return 1; }
     int count = links.size();
 
     // Mark every link at each of its most frequent points, and file the labelled results by pattern.

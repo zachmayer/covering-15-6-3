@@ -30,7 +30,7 @@ c++ -O3 -std=c++17 -o refute refute.cpp
 for i in 0 1 2 3; do ./refute proof/links_14_5_12.g6 15 6 30 $i 4 & done; wait    # 90 s on 4 cores
 ```
 
-Each of the four lines should end "coverings found: 0". Together they cover all 28,162 shapes.
+The four lines should say 7041, 7041, 7040 and 7040 "of 28162 links", and each should end "coverings found: 0".
 
 ## Check the full proof
 
@@ -47,12 +47,12 @@ To audit the recorded run without re-running: `gunzip -k results.jsonl.gz && uv 
 **What you trust:**
 
 - That the 28,162 shapes are complete. genbg lists them. Eric Dwares's generator, which uses neither nauty nor this list, gives the same totals: 1,380 patterns and 2,390,154 labelled links. `refute` prints both, and they are the column sums of the table in Section 6 of [his paper](https://hexagonmath.org/2612.05693v1).
-- The ~1,300 lines of C++ and Python that build each case. 94% of cases are refuted there, before the solver runs: their SAT instance already contains the empty clause. `refute.cpp` rules out the same cases without that code.
+- The ~1,300 lines of C++ and Python that build each case. 94% of cases are refuted there, before the solver runs: their SAT instance already contains the empty clause. `refute.cpp` rules out 30 groups without that code, taking the shapes in a different order.
 - The 129-line LRAT checker.
 
 The SAT solver itself is not trusted.
 
-**Cross-checks:** Eric Dwares has since proved the same result with neither this list nor a SAT solver ([paper](https://hexagonmath.org/2612.05693v1), [code](https://doi.org/10.5281/zenodo.25506934)). `refute.cpp` borrows his idea of joining two shapes at a pair that meets most often. So far only AI models have reviewed this repo.
+**Cross-checks:** Eric Dwares has since published a proof that uses neither this list nor a SAT solver ([paper](https://hexagonmath.org/2612.05693v1), [code](https://doi.org/10.5281/zenodo.25506934)). `refute.cpp` follows his method: join two shapes at a pair that meets most often, then fill in the other groups one person at a time. It keeps this repo's list and its trick of starting from the shape that comes first. Both proofs are AI work, and no person is known to have checked either.
 
 ## Why it's interesting
 
