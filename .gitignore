@@ -6,3 +6,4 @@ proof/check_lrat
 proof/results.jsonl
 proof/rerun.jsonl
 __pycache__/
+/refute
