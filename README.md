@@ -38,7 +38,7 @@ Needs `uv`, a C++17 compiler and `cadical` (tested with 3.0.1) on PATH.
 
 ```sh
 cd proof
-./controls                                                 # 10 s: the same engine gets C(17,8,3) = 18 and C(16,8,3) = 14 right
+./controls                                                 # 10 s: refutes 17 blocks on 17 points, verifies 14 on 16 (k = 8)
 ./prove_all links_14_5_12.g6 --jobs 2 --out rerun.jsonl    # about an hour: re-proves all 28,162 cases, prints PROVEN
 ```
 
